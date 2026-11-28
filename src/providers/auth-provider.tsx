@@ -201,7 +201,8 @@ export function AuthProvider({ children }: PropsWithChildren) {
         action: {
           label: "Upgrade",
           onClick: () =>
-            window.open(`${SUBSCRIPTIONS_UI_URL}/plans?service=${serviceTag || "logistics"}`, "_blank", "noopener"),
+            // Upgrades open the subscriptions billing page (owner, 28 November 2026).
+            window.open(`${SUBSCRIPTIONS_UI_URL}/billing?service=${serviceTag || "logistics"}`, "_blank", "noopener"),
         },
       });
     });

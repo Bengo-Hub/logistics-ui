@@ -420,7 +420,7 @@ function ElsewhereCard({ orgSlug }: { orgSlug: string }) {
           </Link>
         ))}
         <a
-          href={`${PRICING_URL}/plans?service=logistics`}
+          href={`${PRICING_URL}/billing?service=logistics`}
           target="_blank"
           rel="noreferrer"
           className="group flex items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-muted"
