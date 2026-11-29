@@ -19,7 +19,6 @@ import {
   LogOut,
   MapPin,
   Menu,
-  PanelLeft,
   Settings,
   UserIcon,
 } from "lucide-react";
@@ -201,12 +200,11 @@ function HeaderOutletChip() {
 
 interface HeaderProps {
   onMenuClick?: () => void;
-  /** Desktop sidebar-collapse toggle — omit to hide the toggle (mobile always uses onMenuClick). */
-  onToggleSidebar?: () => void;
-  sidebarCollapsed?: boolean;
+  /** Id of the sidebar the menu button opens (aria-controls). */
+  menuControls?: string;
 }
 
-export function Header({ onMenuClick, onToggleSidebar, sidebarCollapsed }: HeaderProps) {
+export function Header({ onMenuClick, menuControls }: HeaderProps) {
   const params = useParams();
   const orgSlug = (params.orgSlug as string) || "codevertex";
   const user = useAuthStore((s) => s.user);
@@ -239,23 +237,10 @@ export function Header({ onMenuClick, onToggleSidebar, sidebarCollapsed }: Heade
           onClick={onMenuClick}
           className="lg:hidden p-2 rounded-xl hover:bg-muted transition-colors shrink-0"
           aria-label="Open menu"
+          aria-controls={menuControls}
         >
           <Menu className="h-5 w-5 text-muted-foreground" />
         </button>
-
-        {/* Desktop sidebar collapse toggle — reclaims full width for wide surfaces (e.g. tracking map). */}
-        {onToggleSidebar && (
-          <button
-            type="button"
-            onClick={onToggleSidebar}
-            className="hidden lg:inline-flex p-2 rounded-xl hover:bg-muted transition-colors shrink-0"
-            aria-label={sidebarCollapsed ? "Show sidebar" : "Hide sidebar"}
-            aria-pressed={!sidebarCollapsed}
-            title={sidebarCollapsed ? "Show menu" : "Hide menu"}
-          >
-            <PanelLeft className={cn("h-5 w-5 transition-colors", sidebarCollapsed ? "text-primary" : "text-muted-foreground")} />
-          </button>
-        )}
 
         <div className="flex items-center gap-6 min-w-0">
           <h1 className="hidden sm:block text-lg sm:text-xl font-black tracking-tight text-foreground uppercase truncate max-w-none shrink-0">
