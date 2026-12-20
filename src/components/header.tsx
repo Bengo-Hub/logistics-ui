@@ -33,6 +33,9 @@ import {
 } from "@bengo-hub/shared-ui-lib/app-switcher";
 import { AccountPanel } from "@bengo-hub/shared-ui-lib/account-panel";
 
+const AUTH_API_URL =
+  process.env.NEXT_PUBLIC_AUTH_API_URL || process.env.NEXT_PUBLIC_SSO_URL || "https://sso.codevertexafrica.com";
+
 const SERVICE_URLS: Partial<Record<ServiceKey, string>> = {
   pos: process.env.NEXT_PUBLIC_POS_UI_URL ?? "https://pos.codevertexafrica.com",
   inventory: process.env.NEXT_PUBLIC_INVENTORY_UI_URL ?? "https://inventory.codevertexafrica.com",
@@ -299,6 +302,16 @@ export function Header({ onMenuClick, menuControls }: HeaderProps) {
               onClose={() => setProfileOpen(false)}
               user={{ name, email: (user as any)?.email ?? "" }}
               onSignOut={() => { setProfileOpen(false); void logout(); }}
+              // Listed only when two or more of the person's organisations use logistics and they
+              // own or administer them; switching signs in again for that organisation.
+              orgSwitcher={{
+                authApiBase: AUTH_API_URL,
+                getAccessToken: () => useAuthStore.getState().session?.accessToken,
+                service: "logistics",
+                currentSlug: orgSlug,
+                userKey: (user as any)?.id ?? (user as any)?.email ?? null,
+                onSwitch: (slug: string) => void redirectToSSO(`/${slug}`, slug),
+              }}
             >
               <div className="flex flex-col gap-3">
                 <p className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
