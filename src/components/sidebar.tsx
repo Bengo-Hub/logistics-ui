@@ -9,6 +9,7 @@ import { FeatureLock } from "@bengo-hub/shared-ui-lib/subscription";
 import {
   Banknote,
   BarChart3,
+  CalendarRange,
   ClipboardList,
   FileText,
   Hexagon,
@@ -68,6 +69,7 @@ const navGroups: NavGroup[] = [
     items: [
       { id: "dashboard", label: "Dashboard", href: "", icon: LayoutDashboard },
       { id: "analytics", label: "Analytics", href: "/analytics", icon: BarChart3, moduleKey: "analytics", feature: "driver_analytics", permission: "logistics.tasks.view" },
+      { id: "year-in-review", label: "Year in Review", href: "/analytics/year-in-review", icon: CalendarRange, feature: "year_recap", permission: "logistics.tasks.view" },
     ],
   },
   {
