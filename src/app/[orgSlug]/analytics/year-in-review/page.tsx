@@ -35,15 +35,9 @@ function YearInReviewInner() {
     });
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4">
-      <div>
-        <h1 className="text-xl font-semibold">Year in Review</h1>
-        <p className="text-sm text-muted-foreground">
-          Your delivery year: jobs delivered, how many arrived on time, the busiest times and zones, and the riders who
-          carried them.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl">
       <RecapPanel
+        appKey="logistics"
         recap={asRecap(q.data)}
         brand={brand}
         loading={q.isLoading || isRecapComputing(q.data)}

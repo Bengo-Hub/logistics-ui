@@ -6,6 +6,7 @@ import {
   type AppSidebarIcon,
 } from "@bengo-hub/shared-ui-lib/navigation";
 import { FeatureLock } from "@bengo-hub/shared-ui-lib/subscription";
+import { useRecapNavBadge } from "@bengo-hub/shared-ui-lib/recap";
 import {
   Banknote,
   BarChart3,
@@ -141,6 +142,8 @@ export function Sidebar({ open = false, onOpenChange, collapsed, onCollapsedChan
   const { tenant, getServiceTitle } = useBranding();
   const { resolvedTheme, setTheme } = useTheme();
   const isPlatformOwner = user?.isPlatformOwner ?? false;
+  // "New" on Year in Review while the season runs, until the page is opened.
+  const recapBadge = useRecapNavBadge("logistics");
 
   const toItems = (items: NavItem[]) =>
     items.map((item) => ({
@@ -149,6 +152,7 @@ export function Sidebar({ open = false, onOpenChange, collapsed, onCollapsedChan
       href: orgRoute(orgSlug, item.href),
       icon: item.icon,
       feature: item.feature,
+      badge: item.id === "year-in-review" ? recapBadge : undefined,
       exact: item.href === "",
       hidden: (!!item.moduleKey && !hasModule(item.moduleKey)) || (!!item.permission && !hasPermission(item.permission)),
     }));

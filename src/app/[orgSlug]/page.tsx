@@ -11,6 +11,7 @@ import { taskStatusLabel, timeAgo } from "@/lib/task-status";
 import Link from "next/link";
 import type { Task } from "@/types/logistics";
 import { FleetMapPanel } from "@/components/fleet-map-panel";
+import { YearInReviewBanner } from "@/components/year-in-review-banner";
 
 const statusColor: Record<string, string> = {
   pending: "bg-warning",
@@ -95,6 +96,9 @@ export default function DashboardPage() {
         <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">Real-time overview of your logistics operations.</p>
       </div>
+
+      {/* Year in Review in season: first thing under the title so nobody misses it. */}
+      <YearInReviewBanner orgSlug={orgSlug} />
 
       {/* Metrics Grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
